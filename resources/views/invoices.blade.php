@@ -11,7 +11,7 @@
                 <table class="min-w-full border border-gray-200 text-sm">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-4 py-2 border-b text-left">Email</th>
+                            <th class="px-4 py-2 border-b text-left">Customer Name</th>
                             <th class="px-4 py-2 border-b text-left">Total (USD)</th>
                             <th class="px-4 py-2 border-b text-left">Sent At</th>
                             <th class="px-4 py-2 border-b text-left">View</th>
@@ -20,7 +20,7 @@
                     <tbody>
                         @forelse($invoices as $i)
                             <tr class="hover:bg-gray-50">
-                                <td class="px-4 py-2 border-b">{{ $i->customer_email }}</td>
+                                <td class="px-4 py-2 border-b">{{ $i->customer->name }}</td>
                                 <td class="px-4 py-2 border-b">{{ number_format($i->total_usd, 2) }}</td>
                                 <td class="px-4 py-2 border-b">{{ $i->sent_at }}</td>
                                 <td class="px-4 py-2 border-b">

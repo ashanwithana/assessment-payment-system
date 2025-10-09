@@ -10,9 +10,9 @@ class Payment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'customer_email',
-        'payment_date',
-        'reference_number',
+        'customer_id',
+        'date_time',
+        'reference_no',
         'amount',
         'currency',
         'amount_usd',
@@ -32,5 +32,10 @@ class Payment extends Model
     public function invoice()
     {
         return $this->belongsTo(Invoice::class);
+    }
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
     }
 }

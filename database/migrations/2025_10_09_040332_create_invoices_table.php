@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
-            $table->string('customer_email');
+            $table->foreignId('customer_id')->nullable()->constrained()->onDelete('set null');
             $table->decimal('total_usd', 15, 2);
             $table->text('invoice_html');
             $table->timestamp('sent_at')->nullable();

@@ -11,8 +11,8 @@
                 <table class="min-w-full border border-gray-200 text-sm">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-4 py-2 border-b text-left">Email</th>
-                            <th class="px-4 py-2 border-b text-left">Date</th>
+                            <th class="px-4 py-2 border-b text-left">Customer Name</th>
+                            <th class="px-4 py-2 border-b text-left">Payment Date</th>
                             <th class="px-4 py-2 border-b text-left">Ref</th>
                             <th class="px-4 py-2 border-b text-left">Amount</th>
                             <th class="px-4 py-2 border-b text-left">Currency</th>
@@ -23,9 +23,9 @@
                     <tbody>
                         @forelse($payments as $p)
                             <tr class="hover:bg-gray-50">
-                                <td class="px-4 py-2 border-b">{{ $p->customer_email }}</td>
-                                <td class="px-4 py-2 border-b">{{ $p->payment_date }}</td>
-                                <td class="px-4 py-2 border-b">{{ $p->reference_number }}</td>
+                                <td class="px-4 py-2 border-b">{{ $p->customer->name }}</td>
+                                <td class="px-4 py-2 border-b">{{ $p->date_time }}</td>
+                                <td class="px-4 py-2 border-b">{{ $p->reference_no}}</td>
                                 <td class="px-4 py-2 border-b">{{ $p->amount }}</td>
                                 <td class="px-4 py-2 border-b">{{ $p->currency }}</td>
                                 <td class="px-4 py-2 border-b">{{ number_format($p->amount_usd, 2) }}</td>

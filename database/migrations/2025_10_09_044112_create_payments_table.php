@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
             $table->string('customer_email');
-            $table->date('payment_date');
-            $table->string('reference_number');
+            $table->date('date_time');
+            $table->string('reference_no');
             $table->decimal('amount', 15, 2);
             $table->string('currency', 3);
             $table->decimal('amount_usd', 15, 2)->nullable();
