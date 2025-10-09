@@ -29,7 +29,6 @@ class PaymentUploadController extends Controller
 
         try {
             $file = $request->file('file');
-            $folder = env('S3_BUCKET_FOLDER', '');
 
             $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
 
@@ -37,7 +36,7 @@ class PaymentUploadController extends Controller
 
             $fileName = $originalName . '_' . now()->format('Ymd_His') . '.' . $extension;
 
-            $filePath = $file->storeAs($folder, $fileName, 's3');
+            $filePath = $file->storeAs('payments', $fileName, 's3');
 
             ProcessPaymentFile::dispatch($filePath);
 
