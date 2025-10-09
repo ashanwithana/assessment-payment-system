@@ -7,6 +7,7 @@ use App\Models\Payment;
 use App\Models\PaymentLog;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use League\Csv\Reader;
@@ -22,7 +23,7 @@ class PaymentProcessorService
 
     public function processCsvFromS3($filePath)
     {
-        $csvContent = Storage::disk('public')->get($filePath);
+        $csvContent = Storage::disk('s3')->get($filePath);
         $csv = Reader::createFromString($csvContent);
         $csv->setHeaderOffset(0);
 

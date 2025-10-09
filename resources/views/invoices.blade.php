@@ -29,7 +29,7 @@
                                         onclick="viewInvoice(`{!! addslashes($i->invoice_html) !!}`)"
                                         class="text-blue-600 hover:underline"
                                     >
-                                        View HTML
+                                        View Invoice
                                     </button>
                                 </td>
                             </tr>
@@ -50,7 +50,6 @@
 
     <script>
         function viewInvoice(html) {
-            // Instead of alert (which can break for large HTML), use a new tab or modal
             const newWindow = window.open('', '_blank');
             newWindow.document.write(html);
             newWindow.document.close();

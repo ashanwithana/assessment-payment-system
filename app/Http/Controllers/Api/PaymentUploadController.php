@@ -24,21 +24,30 @@ class PaymentUploadController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'file' => 'required|file|mimes:csv,txt|max:2048',
+            'file' => 'required|file|mimes:csv,txt|max:20480',
         ]);
 
         try {
             $file = $request->file('file');
-            $filePath = 'payments/' . Str::uuid() . '.csv';
-            Storage::disk('public')->put($filePath, file_get_contents($file));
+            $folder = env('S3_BUCKET_FOLDER', '');
+
+            $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+
+            $extension = $file->getClientOriginalExtension();
+
+            $fileName = $originalName . '_' . now()->format('Ymd_His') . '.' . $extension;
+
+            $filePath = $file->storeAs($folder, $fileName, 's3');
 
             ProcessPaymentFile::dispatch($filePath);
 
-            return response()->json(['message' => 'File uploaded and processing queued.'], 202);
+            return redirect()->back()->with('success', 'File uploaded and processing queued successfully!');
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Upload failed: ' . $e->getMessage()], 500);
+            return redirect()->back()->with('error', 'Upload failed: ' . $e->getMessage());
         }
     }
+
+
 
     /**
      * Display the specified resource.
