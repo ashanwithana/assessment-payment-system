@@ -31,7 +31,12 @@ class SendInvoiceEmail implements ShouldQueue
             Mail::to($this->invoice->customer->email)->send(new InvoiceMail($this->invoice));
         } catch (\Exception $e) {
             \Log::error('Failed to send invoice email: ' . $e->getMessage());
-            throw $e; 
+            throw $e;
         }
+    }
+
+    public function getInvoice()
+    {
+        return $this->invoice;
     }
 }
