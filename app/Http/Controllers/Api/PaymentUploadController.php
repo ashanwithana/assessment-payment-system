@@ -24,7 +24,7 @@ class PaymentUploadController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'file' => 'required|file|mimes:csv,txt|max:20480',
+            'file' => 'required|file|mimes:csv,txt|max:204800',
         ]);
 
         try {
