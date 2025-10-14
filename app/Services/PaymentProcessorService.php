@@ -23,7 +23,7 @@ class PaymentProcessorService
                 $chunk[] = $record;
                 $count++;
 
-                if ($count % 1000 === 0) {
+                if ($count % 5000 === 0) {
                     dispatch(new ProcessPaymentChunk($chunk));
                     $chunk = [];
                 }
